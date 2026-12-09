@@ -115,11 +115,11 @@ ecran_texte_demarrer() {
 	chvt 3 2>/dev/null || true
 	touch "$ECRAN_DRAPEAU"
 	(
-		debut=$(date +%s); i=0
+		debut=$(cut -d. -f1 /proc/uptime); i=0
 		printf '\033[2J\033[?25l' > /dev/tty3
 		while [ -f "$ECRAN_DRAPEAU" ]; do
 			e=$(cat "$ECRAN_ETAPE" 2>/dev/null); num=${e%%|*}; txt=${e#*|}
-			dt=$(( $(date +%s) - debut ))
+			dt=$(( $(cut -d. -f1 /proc/uptime) - debut ))
 			p=$(( i % 20 ))
 			barre="$(printf '%*s' "$p" '' | tr ' ' '-')####$(printf '%*s' $((19 - p)) '' | tr ' ' '-')"
 			act=$(tail -n 1 "$VY/lastsysupdate.log" 2>/dev/null | tr -d '\r\033' | cut -c1-56)

@@ -25,6 +25,8 @@ for l in open(sys.argv[1]):
     l = l.split("#")[0].strip()
     if not l:
         continue
+    if l.split("=")[0].split()[0] in ("--find-links", "-f", "--prefer-binary", "--only-binary", "--extra-index-url", "--index-url", "-i"):
+        continue
     if l.startswith("-") or "://" in l or "@" in l:
         sys.exit(1)
     reqs.append(l)
