@@ -151,6 +151,9 @@ fi
 # Finaliser
 sudo dpkg --configure -a
 sudo apt-get install -f -y
+# VOLUMIC MODIF (09/12/2026) : un paquet peut remplacer un fichier VOLUMIC (ex. armbian-plymouth-theme
+# et le logo du demarrage) : fichiers systeme reinstalles apres les paquets
+install_system_files
 # Verifier que dpkg est vraiment fini
 while sudo fuser /var/lib/dpkg/lock >/dev/null 2>&1; do
 	sleep 1

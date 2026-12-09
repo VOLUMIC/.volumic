@@ -406,9 +406,11 @@ def installer():
     if actuel == "volumic-inverse":
         print("vyperos_splash : theme volumic-inverse conserve (ecran retourne)")
         return 0
-    logo = os.path.join(SOURCE_IMAGES, "watermark.png")
+    # VOLUMIC MODIF (09/12/2026) : logo du depot en priorite. La mise a jour du paquet
+    # armbian-plymouth-theme remet le logo Armbian dans le theme armbian, et il etait recopie ici.
+    logo = LOGO_DEPOT
     if not os.path.isfile(logo):
-        logo = LOGO_DEPOT
+        logo = os.path.join(SOURCE_IMAGES, "watermark.png")
     images = sorted(os.path.basename(p) for p in glob.glob(os.path.join(ANIMATION, "throbber-*.png")))
     if not os.path.isfile(logo) or not images:
         print("vyperos_splash : logo ou animation absents, rien a faire")

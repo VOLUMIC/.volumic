@@ -62,9 +62,9 @@ for l in open(conf, encoding="utf-8").read().split("\n"):
         mots = m.group(1).split()
         section = mots[1] if len(mots) == 2 and mots[0] == "update_manager" and mots[1] in voulu else None
     elif section:
-        if re.match(r"\s*origin\s*:", l):
+        if re.match(r"\s*origin\s*[:=]", l):
             l = "origin: %s" % voulu[section][0]
-        elif re.match(r"\s*primary_branch\s*:", l):
+        elif re.match(r"\s*primary_branch\s*[:=]", l):
             l = "primary_branch: %s" % voulu[section][1]
     out.append(l)
 open(conf, "w", encoding="utf-8").write("\n".join(out))

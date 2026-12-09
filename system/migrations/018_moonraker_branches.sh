@@ -3,6 +3,8 @@
 # KlipperScreen) = branche reellement utilisee par le depot sur la machine. Certaines images
 # de production declaraient "primary_branch: dev" sur les depots publics alors que la machine
 # est sur main / master (branches dev publiques abandonnees). Sauvegarde dans ~/VyperOS/sauvegardes.
+# 09/12/2026 : les deux syntaxes « primary_branch: x » et « primary_branch = x » (images de
+# septembre) sont reconnues ; avant, une 2e ligne etait ajoutee et Moonraker ne demarrait plus.
 CONF=/home/Volumic/printer_data/config/moonraker.conf
 [ -f "$CONF" ] || exit 0
 B1=$(runuser -u Volumic -- git -C /home/Volumic/printer_data/config/.volumic rev-parse --abbrev-ref HEAD 2>/dev/null)
@@ -19,7 +21,7 @@ def fermer(nom, debut):
     b = branches.get(nom)
     if not b or b == "HEAD":
         return
-    if not any(re.match(r"\s*primary_branch\s*:", l) for l in out[debut:]):
+    if not any(re.match(r"\s*primary_branch\s*[:=]", l) for l in out[debut:]):
         k = len(out)
         while k > debut + 1 and out[k - 1].strip() == "":
             k -= 1
@@ -36,7 +38,7 @@ for l in lignes:
         debut = len(out)
     elif section in branches:
         b = branches[section]
-        mm = re.match(r"(\s*primary_branch\s*:\s*)(\S+)(.*)$", l)
+        mm = re.match(r"(\s*primary_branch\s*[:=]\s*)(\S+)(.*)$", l)
         if mm and b and b != "HEAD" and mm.group(2) != b:
             l = "%s%s%s" % (mm.group(1), b, mm.group(3))
             change = True
