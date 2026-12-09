@@ -80,7 +80,70 @@ run_migrations() {
 	done
 }
 
+# --- Ecran pendant une mise a jour complete (09/12/2026) ---------------------
+# Plusieurs minutes au premier demarrage apres une mise a jour : il faut qu'on voie que la
+# machine travaille. Ecran de demarrage VyperOS present : message et avancement sur la ligne
+# du bas (le logo et l'animation restent). Sinon (premiere mise a jour depuis une ancienne
+# version, theme pas encore installe) : page texte sur tty3 rafraichie chaque seconde
+# (etape en cours, barre animee, temps ecoule, derniere ligne d'activite).
+OUTIL_SPLASH=/usr/local/bin/vyperos-splash
+SPLASH=0
+ECRAN_DRAPEAU=/tmp/vyperos_ecran_maj
+ECRAN_ETAPE=/tmp/vyperos_ecran_etape
+ECRAN_PID=""
+etape_ecran() { echo "$1|$2" > "$ECRAN_ETAPE" 2>/dev/null; echo "--- etape $1 : $2"; }
+ecran_texte_arreter() {
+	local vt
+	rm -f "$ECRAN_DRAPEAU"
+	[ -n "$ECRAN_PID" ] && wait "$ECRAN_PID" 2>/dev/null
+	printf '\033[2J\033[H\033[?25h' > /dev/tty3 2>/dev/null
+	setfont -C /dev/tty3 2>/dev/null || true   # police par defaut de la console
+	vt=$(ps -o tty= -C Xorg 2>/dev/null | sed -n 's/^ *tty\([0-9][0-9]*\).*/\1/p' | head -1)
+	[ -n "$vt" ] || vt=$VT_AVANT
+	if [ -n "$vt" ] && [ "$vt" != "3" ]; then chvt "$vt" 2>/dev/null || true; fi
+}
+ecran_texte_demarrer() {
+	local f
+	plymouth quit 2>/dev/null || true
+	VT_AVANT=$(fgconsole 2>/dev/null)
+	for f in Lat15-TerminusBold32x16 Uni3-TerminusBold32x16 Lat15-TerminusBold28x14 Uni3-TerminusBold28x14; do
+		if [ -f "/usr/share/consolefonts/$f.psf.gz" ]; then
+			setfont -C /dev/tty3 "/usr/share/consolefonts/$f.psf.gz" 2>/dev/null
+			break
+		fi
+	done
+	chvt 3 2>/dev/null || true
+	touch "$ECRAN_DRAPEAU"
+	(
+		debut=$(date +%s); i=0
+		printf '\033[2J\033[?25l' > /dev/tty3
+		while [ -f "$ECRAN_DRAPEAU" ]; do
+			e=$(cat "$ECRAN_ETAPE" 2>/dev/null); num=${e%%|*}; txt=${e#*|}
+			dt=$(( $(date +%s) - debut ))
+			p=$(( i % 20 ))
+			barre="$(printf '%*s' "$p" '' | tr ' ' '-')####$(printf '%*s' $((19 - p)) '' | tr ' ' '-')"
+			act=$(tail -n 1 "$VY/lastsysupdate.log" 2>/dev/null | tr -d '\r\033' | cut -c1-56)
+			printf '\033[H\n\n  MISE A JOUR DE VYPEROS\n  Ne pas eteindre la machine\n  (update in progress - do not switch off)\n\n  Etape %s : %s\033[K\n\n  [%s]  %d min %02d s\033[K\n\n  Duree : jusqu a 10 minutes environ\033[K\n\n  %s\033[K\033[J' \
+				"$num" "$txt" "$barre" $((dt / 60)) $((dt % 60)) "$act" > /dev/tty3 2>/dev/null
+			i=$((i + 1)); sleep 1
+		done
+	) &
+	ECRAN_PID=$!
+	trap ecran_texte_arreter EXIT
+}
+if [ $FILES_ONLY -eq 0 ]; then
+	if [ -x "$OUTIL_SPLASH" ] && [ "$(plymouth-set-default-theme 2>/dev/null)" = "vyperos" ] \
+			&& "$OUTIL_SPLASH" message maj_systeme paquets; then
+		SPLASH=1
+		trap '"$OUTIL_SPLASH" effacer 2>/dev/null' EXIT
+	else
+		ecran_texte_demarrer
+	fi
+fi
+
+etape_ecran "1/4" "fichiers du systeme"
 install_system_files
+etape_ecran "2/4" "reglages de la machine"
 run_migrations
 
 # --- 3) Copies d'execution VyperOS et reglages ------------------------------
@@ -98,36 +161,7 @@ if [ $FILES_ONLY -eq 1 ]; then
 	echo "=== fin (fichiers seulement)"
 	exit 0
 fi
-# Message a l'ecran pendant les paquets (plusieurs minutes au premier demarrage apres une
-# mise a jour complete) : sans lui, la machine semble bloquee sur l'ecran de demarrage
-SPLASH=0
-OUTIL_SPLASH=/usr/local/bin/vyperos-splash
-if [ -x "$OUTIL_SPLASH" ] && [ "$(plymouth-set-default-theme 2>/dev/null)" = "vyperos" ] \
-		&& "$OUTIL_SPLASH" message maj_systeme paquets; then
-	# Ecran de demarrage VyperOS : message et avancement sur la ligne du bas, sans quitter le logo
-	SPLASH=1
-	trap '"$OUTIL_SPLASH" effacer 2>/dev/null' EXIT
-else
-plymouth quit 2>/dev/null || true
-MSG="\n\n\n   Mise a jour du systeme VyperOS en cours - ne pas eteindre la machine\n   VyperOS system update in progress - do not switch off the machine\n\n   (quelques minutes / a few minutes)\n"
-VT_AVANT=$(fgconsole 2>/dev/null)
-# Retour a l'ecran de KlipperScreen a la fin, quelle que soit la sortie du script : sinon l'ecran
-# reste sur ce message, ou sur le logo de demarrage quand l'image utilise le bootsplash du noyau
-# (SV08 : X deja lance sur tty2 avant la fin de la mise a jour, ecran bloque sur le logo)
-retour_ecran() {
-	local vt
-	vt=$(ps -o tty= -C Xorg 2>/dev/null | sed -n 's/^ *tty\([0-9][0-9]*\).*/\1/p' | head -1)
-	[ -n "$vt" ] || vt=$VT_AVANT
-	if [ -n "$vt" ] && [ "$vt" != "3" ]; then chvt "$vt" 2>/dev/null || true; fi
-}
-trap retour_ecran EXIT
-if command -v openvt >/dev/null 2>&1; then
-	printf "%b" "$MSG" > /tmp/vyperos_msg_systeme.txt
-	openvt -c 3 -s -f -- bash -c 'printf "\033[2J\033[H\033[?25l" > /dev/tty3; cat /tmp/vyperos_msg_systeme.txt > /dev/tty3' 2>/dev/null || true
-else
-	printf "\033[2J\033[H%b" "$MSG" > /dev/tty1 2>/dev/null || true
-fi
-fi
+etape_ecran "3/4" "paquets du systeme"
 sudo killall unattended-upgrades 2>/dev/null || true # Liberer les locks eventuels
 sudo dpkg --configure -a 2>/dev/null || true   # installation interrompue (coupure) : terminee avant tout
 while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1; do
@@ -162,6 +196,7 @@ done
 if ping -q -c 1 -W 3 8.8.8.8 >/dev/null 2>&1; then   # sans reseau, pip attendrait longtemps
 	[ $SPLASH -eq 1 ] && "$OUTIL_SPLASH" message maj_systeme logiciels
 	for m in klipper moonraker KlipperScreen; do
+		etape_ecran "4/4" "logiciels ($m)"
 		bash "$SYS/deps_python.sh" "$m"
 	done
 fi

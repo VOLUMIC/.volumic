@@ -17,6 +17,28 @@ esac
 MARK="$H/VyperOS/.deps_$1"
 SUM=$(md5sum "$REQ" | cut -d' ' -f1)
 [ "$(cat "$MARK" 2>/dev/null)" = "$SUM" ] && exit 0
+# VOLUMIC MODIF (09/12/2026) : verification rapide avant pip (quelques secondes au lieu de plusieurs
+# minutes) : si tout ce que demande le fichier est deja installe dans l'environnement, rien a faire
+VERIF='import sys, pkg_resources
+reqs = []
+for l in open(sys.argv[1]):
+    l = l.split("#")[0].strip()
+    if not l:
+        continue
+    if l.startswith("-") or "://" in l or "@" in l:
+        sys.exit(1)
+    reqs.append(l)
+pkg_resources.require(reqs)'
+if [ "$(id -u)" = "0" ]; then
+	runuser -u Volumic -- "$ENV/bin/python" -c "$VERIF" "$REQ" >/dev/null 2>&1; OK=$?
+else
+	"$ENV/bin/python" -c "$VERIF" "$REQ" >/dev/null 2>&1; OK=$?
+fi
+if [ $OK -eq 0 ]; then
+	echo "$SUM" > "$MARK"; chown Volumic:Volumic "$MARK" 2>/dev/null
+	echo "dependances $1 deja presentes"
+	exit 0
+fi
 if [ "$(id -u)" = "0" ]; then
 	runuser -u Volumic -- "$ENV/bin/pip" install -q -r "$REQ"
 else

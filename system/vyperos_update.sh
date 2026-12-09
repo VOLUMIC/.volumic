@@ -552,6 +552,11 @@ msg_ecran() {
 # Compilations faites en root : dossier klipper rendu a Volumic (mises a jour Moonraker)
 chown -R Volumic:Volumic /home/Volumic/klipper 2>/dev/null
 
+# VOLUMIC MODIF (09/12/2026) : ecran de demarrage VyperOS installe avant le redemarrage, pour que le
+# logo VOLUMIC et l'animation (avec la ligne de messages de la mise a jour du systeme) soient
+# visibles des le premier demarrage qui suit
+python3 /home/Volumic/printer_data/config/.volumic/system/splash/vyperos_splash.py install >> /home/Volumic/VyperOS/splash.log 2>&1 || true
+
 # Fin de mise a jour selon la carte :
 #  - Hyperlumic avec l'ancien bootloader (v1, pas de repere BL3) : la carte ne redemarre pas
 #    seule, la machine doit etre eteinte electriquement
