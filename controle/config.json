@@ -1,0 +1,12 @@
+{
+ "_commentaire": "Reglages du controle de fin de chaine. code_production : code demande par l'ecran avant le controle (evite un lancement par erreur, ce n'est pas une protection forte : le depot main est public).",
+ "code_production": "1234",
+ "url_reception": "https://admin.volumic3d.com/vyperos-recep/",
+ "_commentaire_url": "url_reception : adresse de la passerelle VOLUMIC qui recoit les rapports (POST JSON). Vide = non configuree.",
+ "erp_origines": [
+  "https://admin.volumic3d.com"
+ ],
+ "_commentaire_erp": "erp_origines : adresses de l'ERP autorisees a dialoguer avec la page /vyperos/erp.html (liaison machine, validee a l'ecran).",
+ "url_vqcp": "https://admin.volumic3d.com/specific_files/vqcp/{modele}.gcode",
+ "_commentaire_vqcp": "url_vqcp : fichier d'impression de controle du modele ({modele} = code ERP, ex. EXO42PERF), publie dans l'ERP (Production > Controles qualite)."
+}

@@ -1,0 +1,14 @@
+# VyperOS - priorite au cable : Wi-Fi deconnecte tant que le cable Ethernet est branche
+[Unit]
+Description=VyperOS - priorite au cable Ethernet sur le Wi-Fi
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=simple
+ExecStart=/bin/bash /home/Volumic/printer_data/config/.volumic/system/reseau_cable.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+[Unit]
+Description=VyperOS - entretien du systeme : verification toutes les heures (machine au repos uniquement)
+
+[Timer]
+OnBootSec=30min
+OnUnitActiveSec=1h
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

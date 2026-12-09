@@ -1,0 +1,135 @@
+{
+ "_commentaire": "Cle = machinetype de la macro VOLUMIC_Type (model_*.cfg). id = nom du fichier de seuils (seuils/<id>.json), erp = type de machine dans l'ERP (sp_serialgen.machinetype).",
+ "defaut": {
+  "id": "defaut",
+  "erp": "",
+  "temp_buse": 220,
+  "temp_lit": 60,
+  "palpeur_on": "Palpeur_ON",
+  "palpeur_off": "Palpeur_OFF",
+  "led_on": [
+   "SET_LED LED=Eclairage_LEDs RED=1 GREEN=0 BLUE=0 SYNC=0 TRANSMIT=1",
+   "G4 P1000",
+   "SET_LED LED=Eclairage_LEDs RED=0 GREEN=1 BLUE=0 SYNC=0 TRANSMIT=1",
+   "G4 P1000",
+   "SET_LED LED=Eclairage_LEDs RED=0 GREEN=0 BLUE=1 SYNC=0 TRANSMIT=1",
+   "G4 P1000",
+   "SET_LED LED=Eclairage_LEDs RED=1 GREEN=1 BLUE=1 SYNC=0 TRANSMIT=1"
+  ],
+  "led_off": [
+   "SET_LED LED=Eclairage_LEDs RED=1 GREEN=1 BLUE=1 SYNC=0 TRANSMIT=1"
+  ],
+  "ventilos_auto": [
+   "_Alimentation"
+  ],
+  "boutons_porte": [
+   "door_button"
+  ],
+  "led_eteint": [
+   "SET_LED LED=Eclairage_LEDs RED=0 GREEN=0 BLUE=0 SYNC=0 TRANSMIT=1"
+  ],
+  "sondes_tetes": {
+   "extruder": "Protection",
+   "extruder1": "Protection1"
+  }
+ },
+ "0": {
+  "id": "exo42p",
+  "erp": "EXO42PERF",
+  "visuel": "performance"
+ },
+ "1": {
+  "id": "exo42i",
+  "erp": "EXO42IDRE",
+  "visuel": "performance"
+ },
+ "2": {
+  "id": "exo42plus",
+  "erp": "EXO42"
+ },
+ "3": {
+  "id": "exo42",
+  "erp": "EXO42"
+ },
+ "4": {
+  "id": "exo42pellets",
+  "erp": "EXO42PELLETS"
+ },
+ "10": {
+  "id": "sh65p",
+  "erp": "SH65PERF",
+  "visuel": "performance"
+ },
+ "11": {
+  "id": "sh65i",
+  "erp": "SH65IDRE",
+  "visuel": "performance"
+ },
+ "12": {
+  "id": "sh65plus",
+  "erp": "SH65"
+ },
+ "13": {
+  "id": "sh65",
+  "erp": "SH65"
+ },
+ "20": {
+  "id": "exo65p",
+  "erp": "EXO65PERF",
+  "visuel": "performance"
+ },
+ "21": {
+  "id": "exo65i",
+  "erp": "EXO65IDRE",
+  "visuel": "performance"
+ },
+ "22": {
+  "id": "exo65plus",
+  "erp": "EXO65"
+ },
+ "23": {
+  "id": "exo65",
+  "erp": "EXO65"
+ },
+ "30": {
+  "id": "vs30scp",
+  "erp": "VS30SCP"
+ },
+ "31": {
+  "id": "vs30mk3p",
+  "erp": "VS30MK3P"
+ },
+ "32": {
+  "id": "vs30sc2plus",
+  "erp": "VS30SC2"
+ },
+ "33": {
+  "id": "vs30sc2",
+  "erp": "VS30SC2"
+ },
+ "34": {
+  "id": "vs30sc",
+  "erp": "VS30SC"
+ },
+ "35": {
+  "id": "vs30mk3",
+  "erp": "VS30MK3"
+ },
+ "40": {
+  "id": "sv08",
+  "erp": "SV08",
+  "palpeur_on": "",
+  "palpeur_off": "",
+  "led_on": [
+   "SET_PIN PIN=LEDs VALUE=0",
+   "G4 P1000",
+   "SET_PIN PIN=LEDs VALUE=1"
+  ],
+  "led_off": [
+   "SET_PIN PIN=LEDs VALUE=1"
+  ],
+  "led_eteint": [
+   "SET_PIN PIN=LEDs VALUE=0"
+  ]
+ }
+}

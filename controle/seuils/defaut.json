@@ -1,0 +1,273 @@
+{
+ "_commentaire": "Seuils communs a tous les modeles ; seuils/<id>.json (modeles.json) complete ou remplace. null = a definir (verdict gris). Cles commencant par _ = reglages des etapes.",
+ "_origines_repetitions": 5,
+ "_stress_cycles": 10,
+ "_stress_marge": 0.1,
+ "_sonde_mesures": 10,
+ "_chauffe_delai_max": 900,
+ "_stabilite_duree": 120,
+ "_extrusion_mm": 30,
+ "_led_camera_min": 10,
+ "_sondes_cible": 150,
+ "_sondes_duree": 120,
+ "_sondes_attente": 20,
+ "_sondes_hausse_min": 1,
+ "sys_temp_cpu": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "sys_disque_libre": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "sys_disque_pct": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "sys_memoire_libre": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "sys_usure": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "sys_eth_vitesse": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "sys_wifi_signal": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "sys_mcu_charge": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "sys_mcu_retrans": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "sys_mcu_invalides": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "sys_mcu_srtt": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "temp_ecart_ambiante": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "cam_ips": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "ecran_erreurs": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "orig_duree": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "orig_repet": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "stress_ecart": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "niv_correction_initiale": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "niv_passes": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "niv_ecart_final": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "sonde_etendue": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "sonde_ecart_type": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "mesh_etendue": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "mesh_ecart_type": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "accel_bruit_x": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "accel_bruit_y": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "accel_bruit_z": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "res_x_pic": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "res_y_pic": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "res_x_amortissement": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "res_y_amortissement": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "res_x_accel_max": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "res_y_accel_max": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "res_x_vibrations": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "res_y_vibrations": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "courroies_similitude": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "courroies_ecart_pic": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "tmc_temp": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "chauffe_temps_buse": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "chauffe_temps_lit": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "stab_ecart": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "depassement": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ },
+ "ventilo_rpm": {
+  "min": null,
+  "max": null,
+  "alerte_min": null,
+  "alerte_max": null
+ }
+}

@@ -1,0 +1,16 @@
+# VyperOS - interrupteurs des peripheriques pour Mainsail (appareils Moonraker [power] type http)
+# Service local (127.0.0.1:7136), utilisateur Volumic ; regenere vyperos_peripheriques.conf au demarrage
+[Unit]
+Description=VyperOS - activation des peripheriques (Mainsail / ecran)
+After=moonraker.service
+Wants=moonraker.service
+
+[Service]
+Type=simple
+User=Volumic
+ExecStart=/usr/bin/python3 /home/Volumic/printer_data/config/.volumic/system/peripheriques.py serve
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

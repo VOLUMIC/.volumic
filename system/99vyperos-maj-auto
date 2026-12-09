@@ -1,0 +1,6 @@
+// VyperOS : aucune mise a jour automatique Debian (jamais d'installation en arriere-plan,
+// en particulier pendant une impression). Les mises a jour passent par VyperOS.
+APT::Periodic::Update-Package-Lists "0";
+APT::Periodic::Download-Upgradeable-Packages "0";
+APT::Periodic::Unattended-Upgrade "0";
+APT::Periodic::AutocleanInterval "0";

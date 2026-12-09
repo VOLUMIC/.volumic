@@ -1,0 +1,9 @@
+[Unit]
+Description=VyperOS - entretien du systeme (machine au repos uniquement)
+After=moonraker.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /home/Volumic/VyperOS/vyperos_maintenance.sh
+Nice=19
+IOSchedulingClass=idle

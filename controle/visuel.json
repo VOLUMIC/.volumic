@@ -1,0 +1,72 @@
+{
+ "_commentaire": "Contrôles visuels et mécaniques demandés à l'opérateur (étape visuel). Liste choisie par la clé 'visuel' du modèle (modeles.json), sinon par son id, sinon 'defaut'. Validée par Gérard le 10/11/2026 : plateau PEI demandé au début (étape plateau), loquet regroupé avec la porte, bouton de façade avec STOP, connecteur du capot avec les ventilateurs, courroies jugées par les résonances.",
+ "defaut": [
+  {
+   "cle": "tete",
+   "titre": "Tête, toron et fiche",
+   "texte": "Tête bien droite sans jeu ni rotation, finition et arrivée du toron de l'extrudeur, connecteurs des ventilateurs, fiche femelle de la tête et son bloque-câble serrés."
+  },
+  {
+   "cle": "visserie",
+   "titre": "Visserie",
+   "texte": "Vérifier la visserie générale du châssis, des paliers et des moteurs."
+  },
+  {
+   "cle": "terre",
+   "titre": "Mise à la terre",
+   "texte": "Tester la conductivité entre le châssis et la terre de la prise."
+  },
+  {
+   "cle": "aspect",
+   "titre": "Aspect",
+   "texte": "Vérifier qu'aucun panneau n'a de rayure ou d'autre défaut."
+  },
+  {
+   "cle": "etiquettes",
+   "titre": "Étiquettes et plaque CE",
+   "texte": "Étiquettes HOT (bas du cache tête), PINCEMENT (haut du cache tête) et extrudeur ; plaque CE aluminium du bon modèle à droite de l'alimentation et étiquette série au-dessus."
+  }
+ ],
+ "performance": [
+  {
+   "cle": "cable_x",
+   "titre": "Câble moteur X et fin de course",
+   "texte": "Vérifier le passage du câble moteur X et du fin de course : pas de croisement ni de frottement."
+  },
+  {
+   "cle": "noix_tr8",
+   "titre": "Noix des axes TR8",
+   "texte": "Contrôler l'absence de jeu sur les noix des axes TR8."
+  },
+  {
+   "cle": "tete",
+   "titre": "Tête, toron et fiche",
+   "texte": "Tête bien droite sans jeu ni rotation, finition et arrivée du toron de l'extrudeur, connecteurs des ventilateurs, fiche femelle de la tête et son bloque-câble serrés."
+  },
+  {
+   "cle": "extrudeur",
+   "titre": "Extrudeur et compresseur",
+   "texte": "Vérifier le serrage de l'extrudeur et de la molette du compresseur (le compresseur doit se relever de 2 mm)."
+  },
+  {
+   "cle": "visserie",
+   "titre": "Visserie",
+   "texte": "Vérifier la visserie générale du châssis et des paliers principaux, bien serrer les moteurs."
+  },
+  {
+   "cle": "terre",
+   "titre": "Mise à la terre",
+   "texte": "Tester la conductivité entre le châssis et la terre de la prise."
+  },
+  {
+   "cle": "aspect",
+   "titre": "Panneaux",
+   "texte": "Vérifier qu'aucun panneau du châssis n'a de rayure ou d'autre défaut."
+  },
+  {
+   "cle": "etiquettes",
+   "titre": "Étiquettes et plaque CE",
+   "texte": "Étiquettes HOT (bas du cache tête), PINCEMENT (haut du cache tête) et extrudeur ; plaque CE aluminium du bon modèle à droite de l'alimentation et étiquette série au-dessus."
+  }
+ ]
+}

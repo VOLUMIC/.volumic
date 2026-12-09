@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VyperOS - liaison ERP</title>
+<!-- VyperOS : relais entre l'ERP VOLUMIC (fenetre qui a ouvert cette page) et cette machine.
+     Ouverte par l'ERP dans une petite fenetre, elle se ferme seule. Elle ne fait que transmettre :
+     chaque demande est deposee pour l'ecran de la machine (KlipperScreen, ks_includes/vyper_erp.py),
+     qui demande l'autorisation a l'operateur et execute seulement les actions prevues.
+     Origines ERP acceptees : .volumic/controle/config.json, cle "erp_origines". -->
+<style>
+ body{margin:0;font:14px/1.45 system-ui,sans-serif;background:#161616;color:#e8e8e8;display:flex;align-items:center;justify-content:center;min-height:100vh}
+ main{max-width:360px;padding:24px;text-align:center} b{color:#96ff00} #e{color:#ff6b6b}
+ .s{width:34px;height:34px;border:3px solid #333;border-top-color:#96ff00;border-radius:50%;margin:0 auto 14px;animation:r 1s linear infinite}
+ @keyframes r{to{transform:rotate(360deg)}}
+</style></head>
+<body><main><div class="s" id="s"></div><div id="m">Connexion à la machine…</div><div id="e"></div></main>
+<script>
+(function(){
+	var origines=[], erp=null, nb=0, occupe=false, file=[];
+	function txt(t){ document.getElementById('m').textContent=t; }
+	function err(t){ document.getElementById('e').textContent=t; document.getElementById('s').style.display='none'; }
+	function envoyer(msg){ if(window.opener && erp){ window.opener.postMessage(msg, erp); } }
+	function jget(u){ return fetch(u+(u.indexOf('?')<0?'?':'&')+'_='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok){ throw new Error(r.status); } return r.text(); }); }
+	function deposer(dem){
+		var fd=new FormData();
+		fd.append('root','config'); fd.append('path','controle/erp');
+		fd.append('file',new Blob([JSON.stringify(dem)],{type:'application/json'}),'demande.json');
+		return fetch('/server/files/upload',{method:'POST',body:fd}).then(function(r){ if(!r.ok){ throw new Error('depot '+r.status); } });
+	}
+	function attendre(id,limite){
+		var fin=Date.now()+limite;
+		return new Promise(function(ok,ko){
+			(function boucle(){
+				jget('/server/files/config/controle/erp/reponse.json').then(function(t){
+					var r=null; try{ r=JSON.parse(t); }catch(e){}
+					if(r && r.id===id){ ok(r); return; }
+					if(Date.now()>fin){ ko(new Error('delai')); return; }
+					setTimeout(boucle,1000);
+				}).catch(function(){ if(Date.now()>fin){ ko(new Error('delai')); } else { setTimeout(boucle,1000); } });
+			})();
+		});
+	}
+	function traiter(c){
+		if(c.action==='html'){
+			if(!/^[A-Za-z0-9_.-]+$/.test(c.dossier||'')){ return Promise.resolve({ok:false,erreur:'dossier'}); }
+			return jget('/server/files/config/controle/'+c.dossier+'/rapport.html').then(function(h){ return {ok:true,donnees:{html:h}}; }, function(e){ return {ok:false,erreur:String(e)}; });
+		}
+		var id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+		var dem={id:id,session:c.session||'',action:c.action,params:c.params||{},utilisateur:c.utilisateur||'',origine:erp,t:Math.floor(Date.now()/1000)};
+		if(c.action!=='bonjour'){ txt('Validez la connexion sur l\'écran de la machine si elle le demande…'); }
+		return deposer(dem).then(function(){ return attendre(id, c.action==='bonjour'?15000:110000); }).then(function(r){ txt('Échange en cours avec l\'ERP…'); return r; }, function(e){ return {ok:false,erreur:String(e.message||e)}; });
+	}
+	function suivant(){
+		if(occupe || !file.length){ return; }
+		occupe=true; var c=file.shift();
+		traiter(c).then(function(r){ envoyer({t:'vyp_rep',n:c.n,ok:!!r.ok,donnees:r.donnees||{},erreur:r.erreur||''}); occupe=false; suivant(); });
+	}
+	window.addEventListener('message',function(ev){
+		if(origines.indexOf(ev.origin)<0 || ev.source!==window.opener){ return; }
+		erp=ev.origin;
+		var c=ev.data||{};
+		if(c.t==='vyp_fermer'){ txt('Terminé.'); setTimeout(function(){ window.close(); },300); return; }
+		if(c.t==='vyp_cmd'){ file.push(c); suivant(); }
+	});
+	jget('/server/files/config/.volumic/controle/config.json').then(function(t){
+		var cfg={}; try{ cfg=JSON.parse(t); }catch(e){}
+		origines=cfg.erp_origines||[];
+		if(!window.opener){ err('Cette page s\'ouvre depuis l\'ERP VOLUMIC.'); return; }
+		txt('Machine jointe, attente de l\'ERP…');
+		/* L'ERP ne connait pas encore l'origine de la reponse : on s'annonce a chaque origine acceptee */
+		origines.forEach(function(o){ try{ window.opener.postMessage({t:'vyp_pret'},o); }catch(e){} });
+	}).catch(function(e){ err('Moonraker injoignable ('+e.message+').'); });
+	window.addEventListener('beforeunload',function(){ envoyer({t:'vyp_ferme'}); });
+})();
+</script></body></html>

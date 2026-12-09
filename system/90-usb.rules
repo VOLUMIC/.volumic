@@ -1,1 +1,6 @@
-ACTION=="remove", ATTRS{idVendor}=="346d", ATTRS{idProduct}=="5678", RUN+="/home/Volumic/VyperOS/unmountusb.sh"
+# VyperOS - cles USB montees automatiquement (lecture seule) pour l'ecran : /media/vyperos/USB
+# systemd-run : udev a son propre espace de montage, le montage doit se faire hors de udev
+# KillMode=process : les montages FUSE (exFAT, NTFS) survivent a la fin du script
+ACTION=="add", SUBSYSTEM=="block", ENV{ID_BUS}=="usb", ENV{ID_FS_USAGE}=="filesystem", RUN+="/usr/bin/systemd-run --no-block --collect -p KillMode=process /bin/bash /home/Volumic/VyperOS/usb_auto.sh add %k"
+ACTION=="add", SUBSYSTEM=="block", ENV{ID_BUS}=="usb", ENV{DEVTYPE}=="disk", RUN+="/usr/bin/systemd-run --no-block --collect /bin/bash /home/Volumic/VyperOS/usb_auto.sh disque %k"
+ACTION=="remove", SUBSYSTEM=="block", ENV{ID_BUS}=="usb", RUN+="/usr/bin/systemd-run --no-block --collect /bin/bash /home/Volumic/VyperOS/usb_auto.sh remove %k"
